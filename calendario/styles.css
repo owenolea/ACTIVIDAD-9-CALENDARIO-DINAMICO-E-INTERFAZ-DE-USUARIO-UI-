@@ -1,0 +1,211 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 40%, #ffffff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+}
+
+.envoltorio-calendario {
+    background-color: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+    width: min(100%, 520px);
+    padding: 28px;
+}
+
+.cabecera-mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cabecera-mes h2 {
+    text-align: center;
+    color: #1e3a8a;
+    margin: 0;
+    flex: 1;
+    font-size: 1.6rem;
+}
+
+.boton-navegacion {
+    background-color: #2563eb;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-navegacion:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    gap: 6px;
+}
+
+.dias-semana div {
+    color: #475569;
+}
+
+.rejilla-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.celda-dia, .celda-vacia {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    border-radius: 16px;
+}
+
+.celda-dia {
+    background-color: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.celda-dia:hover {
+    background-color: #e2e8f0;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.celda-vacia {
+    background: transparent;
+    cursor: default;
+}
+
+.hoy {
+    background-color: #2563eb !important;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.18);
+}
+
+.evento-marcado {
+    background-color: #ef4444 !important;
+    color: #ffffff;
+    font-weight: 700;
+    border-color: transparent;
+    box-shadow: 0 10px 24px rgba(239, 68, 68, 0.18);
+}
+
+.descripcion-hito {
+    display: block;
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.panel-hitos {
+    margin-top: 22px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.panel-hitos h3 {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.lista-hitos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.hito-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 0.92rem;
+}
+
+.hito-dia {
+    min-width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #2563eb;
+    color: white;
+    font-weight: 700;
+}
+
+.sin-hitos {
+    padding: 12px 14px;
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 14px;
+    color: #1e40af;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 520px) {
+    .envoltorio-calendario {
+        padding: 18px;
+    }
+
+    .cabecera-mes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .boton-navegacion {
+        width: 100%;
+    }
+
+    .cabecera-mes h2 {
+        font-size: 1.25rem;
+        margin-top: 8px;
+    }
+}

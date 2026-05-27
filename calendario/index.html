@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Dinámico UI - PWD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="envoltorio-calendario">
+        <div class="cabecera-mes">
+            <button id="prev" class="boton-navegacion" aria-label="Mes anterior">◀</button>
+            <h2 id="nombreMes"></h2>
+            <button id="next" class="boton-navegacion" aria-label="Mes siguiente">▶</button>
+        </div>
+        <div class="dias-semana">
+            <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+        </div>
+        <div id="contenedorDias" class="rejilla-calendario"></div>
+        <section class="panel-hitos">
+            <h3>Hitos del mes</h3>
+            <ul id="listaHitos" class="lista-hitos"></ul>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
